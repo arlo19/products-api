@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import uk.ac.westminster.products_api.repository.InMemoryProductRepository;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.Optional;
+import java.util.List;
 
 class InMemoryProductRepositoryTest {
     private InMemoryProductRepository repository;
@@ -57,6 +58,23 @@ class InMemoryProductRepositoryTest {
 
         // Check that the product no longer exists
         assertTrue(repository.findById(saved.getId()).isEmpty());
+    }
+
+    @Test
+    void shouldFindProductsByName() {
+
+        // Create and save a product
+        Product notes = new DigitalProduct(
+                null, "Java Programming Notes", 4.99, "/dl/3", 1.1);
+
+        repository.save(notes);
+
+        // Search using part of the product name
+        List<Product> results = repository.findByName("Programming");
+
+        // Check that the matching product is returned
+        assertEquals(1, results.size());
+        assertSame(notes, results.get(0));
     }
 
 }

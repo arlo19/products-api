@@ -12,6 +12,9 @@ public interface ProductRepository {
     // Finds a product using its ID
     Optional<Product> findById(Long id);
 
+    // Finds products by name
+    List<Product> findByName(String name);
+
     // Saves a new product or updates an existing product
     Product save(Product product);
 

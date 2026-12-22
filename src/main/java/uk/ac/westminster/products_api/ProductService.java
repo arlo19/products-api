@@ -40,9 +40,7 @@ public class ProductService {
 
     // Find products by name
     public List<Product> findByName(String name) {
-        return repository.findAll().stream()
-                .filter(p -> p.getName().contains(name))
-                .toList();
+        return repository.findByName(name);
     }
 
     // Get summaries of all products

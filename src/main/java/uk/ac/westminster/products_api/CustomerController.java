@@ -8,15 +8,15 @@ import org.springframework.web.bind.annotation.RestController;
     @RestController
     @RequestMapping("/customers")
     public class CustomerController {
+        private final CustomerService customerService;
+
+        public CustomerController(CustomerService customerService) {
+            this.customerService = customerService;
+        }
 
         @GetMapping("/{id}")
         public Customer getById(@PathVariable Long id) {
-
-            Address address = new Address(
-                    "115 New Cavendish Street", "London", "W1W 6UW");
-
-            return new Customer(id, "Ada Lovelace",
-                    "ada@example.com", address);
+            return customerService.getById(id);
         }
     }
 

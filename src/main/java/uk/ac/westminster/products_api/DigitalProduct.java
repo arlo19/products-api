@@ -56,11 +56,22 @@ public class DigitalProduct extends Product implements Discountable {
         return downloadUrl;
     }
 
+    // Setter for downloadUrl
+    public void setDownloadUrl(String downloadUrl) {
+        this.downloadUrl = downloadUrl;
+    }
+
     // Getter for fileSizeMB
     public double getFileSizeMB() {
         return fileSizeMB;
     }
+
+    // Setter for fileSizeMB
+    public void setFileSizeMB(double fileSizeMB) {
+        this.fileSizeMB = fileSizeMB;
+    }
 }
+
 
 
 

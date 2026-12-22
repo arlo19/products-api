@@ -49,6 +49,14 @@ public class InMemoryProductRepository implements ProductRepository {
         return Optional.ofNullable(store.get(id));
     }
 
+    // Find products by name
+    @Override
+    public List<Product> findByName(String name) {
+        return store.values().stream()
+                .filter(product -> product.getName().contains(name))
+                .toList();
+    }
+
     // Save a product
     @Override
     public Product save(Product product) {

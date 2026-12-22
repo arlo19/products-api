@@ -113,6 +113,21 @@ class ProductServiceTest {
         verify(repository, never()).delete(any());
     }
 
+    @Test
+    void shouldFindProductsByName() {
+
+        // Arrange
+        when(repository.findByName("E-book")).thenReturn(List.of(ebook));
+
+        // Act
+        List<Product> result = service.findByName("E-book");
+
+        // Assert
+        assertEquals(1, result.size());
+        assertEquals("E-book", result.get(0).getName());
+        verify(repository).findByName("E-book");
+    }
+
 
 
 }
